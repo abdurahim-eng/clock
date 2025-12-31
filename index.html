@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>World Clocks — Dashboard Mode</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap" id="app">
+    <header class="header">
+      <div class="header-left">
+        <h1>World Clocks</h1>
+        
+      </div>
+
+      <div class="controls">
+        <div class="select-row">
+          <select id="tzSelect" aria-label="Select a time zone to add"></select>
+          <button id="addTz" class="btn primary" type="button">Add</button>
+        </div>
+
+        <div class="small-controls">
+          <label class="toggle" title="Toggle 24-hour clock">
+            <input id="hourToggle" type="checkbox" />
+            <span class="toggle-track">24h</span>
+          </label>
+
+          <button id="enterDashboard" class="btn ghost" type="button" title="Enter full dashboard mode (F)">
+            Enter Dashboard
+          </button>
+
+          <button id="presentationToggle" class="btn ghost" type="button" title="Toggle presentation mode (auto-rotate)">
+            Presentation
+          </button>
+
+          <button id="resetDefault" class="btn ghost" type="button" title="Reset to default zones">Reset</button>
+        </div>
+
+        <div class="dashboard-settings" aria-hidden="true">
+          <label for="colsRange">Columns</label>
+          <input id="colsRange" type="range" min="1" max="6" value="3" />
+          <label for="cycleInterval" title="Presentation interval (seconds)">Interval</label>
+          <input id="cycleInterval" type="number" min="3" max="30" value="6" />
+        </div>
+      </div>
+    </header>
+
+    <section aria-live="polite" class="grid" id="clocksGrid" role="list" aria-label="Selected time zones">
+      <!-- clocks inserted here -->
+    </section>
+
+    <footer class="footer">
+    </footer>
+  </main>
+
+  <!-- Clock template -->
+  <template id="clockTemplate">
+    <article class="clock-card" role="listitem" tabindex="0">
+      <div class="card-head">
+        <div class="tz-name" aria-live="polite"></div>
+        <div class="tz-meta"></div>
+      </div>
+
+      <div class="time" aria-atomic="true">
+        <span class="time-hms"></span>
+        <span class="time-ampm" aria-hidden="true"></span>
+      </div>
+
+      <div class="card-footer">
+        <div class="date" aria-hidden="false"></div>
+        <div class="actions">
+          <button class="btn small remove" type="button" title="Remove time zone">Remove</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
